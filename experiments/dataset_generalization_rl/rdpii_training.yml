@@ -1,0 +1,75 @@
+log: True
+log_mode: 'offline'
+tags:
+  - 'rdpii-training'
+  - 'split-25-75'
+batched: True
+save_split: True
+
+env_cfg:
+  normalize_reward: True
+  rew_norm_scale: 10
+  feat_transform: null
+  fixed_start: False
+  normalize_feats: True
+  tree_init_method: "random"
+
+network_cfg:
+  network_cls: 'FFNet'
+  positive_init: True
+  network_args:
+    in_features: 20
+    out_features: 1
+    layers: [128, 128, 128, 128]
+
+#network_cfg:
+# network_cls: 'AttentionNet'
+#   positive_init: True
+#   network_args:
+#     in_features: 20
+#     out_features: 1
+#     device: device
+#     hidden_size: 128
+#     n_heads: 4,
+#     emb_layers: 2
+#     mha_layers: 5
+#     emb_activation: 'relu'
+#     att_activation: 'relu'
+
+train_cfg:
+  dataset_filename: '200_rdpii_F81.csv'
+  n_train_instances: 100
+  n_test_instances: 20
+  instance_size: 30
+  n_steps: 30
+  n_epochs: 200
+  problem_batch_size: 100
+  training_batch_size: 512
+  eps_in_memory: 2
+  train_epochs: 10
+  dataset_partition_prop: 0.25
+  gamma: 0.9
+  #checkpoint: 'experiments/checkpoints/checkpoints_pg_trainer_78953039-4b1f-4cc2-9045-9ae1162e7cf4/best_agent_epoch60gap-0.09188538087695558'
+
+policy_cfg:
+  train_selection_method: 'combined-sample'
+  alpha: 1.0
+  alpha_decay: 0.9
+  selection_args:
+    temp: 0.000001
+  test_selection_method: 'sample'
+
+optimizer_cfg:
+  optimizer_cls: 'Adam'
+  optimizer_args:
+    lr: 1.0e-3
+    weight_decay: 1.0e-4
+  lr_scheduler: 'StepLR'
+  lr_scheduler_args:
+    step_size: 50
+    gamma: 0.32
+
+trainer_cfg:
+  resample_freq: 5
+  train_freq: 1
+

@@ -1,0 +1,27 @@
+save_dir: 'experiments/lrbs-test'
+
+env_cfg:
+  normalize_reward: True
+  rew_norm_scale: 10
+  feat_transform: null
+  fixed_start: False
+  normalize_feats: True
+  tree_init_method: "random"
+
+network_cfg:
+  network_cls: 'FFNet'
+  positive_init: True
+  network_args:
+    in_features: 20
+    out_features: 1
+    layers: [128, 128, 128, 128]
+
+test_cfg:
+  test_on_dataset: False
+  test_on_split: True
+  n_instances: 100
+  n_steps: 100
+
+policy_cfg:
+  train_selection_method: 'sample'
+  test_selection_method: 'sample'
